@@ -3,161 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WhatsApp Prank</title>
+  <title>College Popup</title>
   <style>
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1') no-repeat center center/cover;
       height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-    }
-
-    .phone {
-      width: 320px;
-      height: 600px;
-      background: #111;
-      border-radius: 30px;
-      padding: 10px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    }
-
-    .screen {
-      background: #e5ddd5;
-      height: 100%;
-      border-radius: 25px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .header {
-      background: #075e54;
-      color: white;
-      padding: 10px;
-      font-weight: bold;
-    }
-
-    .chat {
-      flex: 1;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      overflow-y: auto;
-    }
-
-    .bubble {
-      max-width: 70%;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      animation: fadeIn 0.3s ease;
-    }
-
-    .received {
-      background: white;
-      align-self: flex-start;
-    }
-
-    .sent {
-      background: #dcf8c6;
-      align-self: flex-end;
-    }
-
-    .typing {
-      font-size: 12px;
-      color: gray;
-      padding: 5px 10px;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      font-family: Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1') no-repeat center center/cover;
     }
 
     .popup {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #25d366;
-      color: white;
-      padding: 15px 20px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: white;
+      padding: 20px 30px;
       border-radius: 10px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-      display: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    .popup.active {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .popup h2 {
+      margin: 0 0 10px;
+    }
+
+    .popup button {
+      padding: 8px 15px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .show-btn {
+      padding: 12px 20px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
     }
   </style>
 </head>
 <body>
 
-<div class="phone">
-  <div class="screen">
-    <div class="header">Friend 💬</div>
-    <div class="chat" id="chat"></div>
-    <div class="typing" id="typing">typing...</div>
+  <button class="show-btn" onclick="showPopup()">Click Me</button>
+
+  <div class="popup" id="popup">
+    <h2 id="message">I am not coming</h2>
+    <button onclick="hidePopup()">Close</button>
   </div>
-</div>
 
-<div class="popup" id="popup">New message received!</div>
+  <script>
+    const messages = [
+      "I am not coming 😅",
+      "Not today bro!",
+      "Skipping college today!",
+      "Maybe tomorrow 😂",
+      "No mood for classes!"
+    ];
 
-<script>
-  const chat = document.getElementById("chat");
-  const typing = document.getElementById("typing");
-  const popup = document.getElementById("popup");
+    function showPopup() {
+      const popup = document.getElementById('popup');
+      const message = document.getElementById('message');
 
-  const prankMessages = [
-    "Hey bro, coming to college?",
-    "Where are you? 😅",
-    "Class started already!",
-    "Teacher asking about you 😂",
-    "Hello??"
-  ];
+      // Pick random message
+      const randomIndex = Math.floor(Math.random() * messages.length);
+      message.textContent = messages[randomIndex];
 
-  function addMessage(text, type) {
-    const msg = document.createElement("div");
-    msg.className = "bubble " + type;
-    msg.textContent = text;
-    chat.appendChild(msg);
-    chat.scrollTop = chat.scrollHeight;
-  }
-
-  function showPopup() {
-    popup.style.display = "block";
-    setTimeout(() => popup.style.display = "none", 2000);
-  }
-
-  function startPrank() {
-    let i = 0;
-
-    function nextMessage() {
-      if (i < prankMessages.length) {
-        typing.style.display = "block";
-
-        setTimeout(() => {
-          typing.style.display = "none";
-          addMessage(prankMessages[i], "received");
-          showPopup();
-          i++;
-
-          setTimeout(nextMessage, 1500);
-        }, 1500);
-      } else {
-        // Final prank reply
-        setTimeout(() => {
-          addMessage("I am not coming 😎", "sent");
-        }, 2000);
-      }
+      popup.classList.add('active');
     }
 
-    nextMessage();
-  }
+    function hidePopup() {
+      document.getElementById('popup').classList.remove('active');
+    }
 
-  // Start automatically
-  setTimeout(startPrank, 1000);
-</script>
+    // Auto popup after random time
+    setTimeout(() => {
+      showPopup();
+    }, Math.random() * 3000 + 1000);
+  </script>
 
 </body>
 </html>
